@@ -1,0 +1,211 @@
+/* ... (原有的 body, input-panel 基礎樣式保持不變) ... */
+/* --- 輸入面板美化 --- */
+body {
+    font-family: '微軟正黑體', 'Arial', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #eef3f7;
+}
+
+.input-panel {
+    background: #ffffff;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 450px;
+    border: 1px solid #ddd;
+}
+
+.input-panel h2 {
+    color: #007bff;
+    margin-top: 0;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+/* 針對多組輸入的樣式 */
+#product-inputs-container {
+    max-height: 60vh;
+    /* 限制高度，使其可以捲動 */
+    overflow-y: auto;
+    padding-right: 15px;
+    /* 留出捲軸空間 */
+    margin-bottom: 15px;
+}
+
+#product-inputs-container fieldset {
+    border: 1px solid #cceeff;
+    /* 淺藍色邊框 */
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background-color: #f7fcff;
+    /* 輕微的背景色 */
+}
+
+#product-inputs-container legend {
+    font-weight: bold;
+    color: #007bff;
+    padding: 0 10px;
+}
+
+.input-panel label {
+    font-weight: bold;
+    color: #333;
+    margin-top: 5px;
+    display: block;
+    /* 確保 label 獨佔一行 */
+}
+
+.input-panel input {
+    /* 調整為在 fieldset 內也能正常工作 */
+    width: 98%;
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+/* 按鈕樣式 (保持不變) */
+.input-panel button {
+    cursor: pointer;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#card-input-form button[type="submit"] {
+    background-color: #28a745;
+    color: white;
+}
+
+#card-input-form button[type="submit"]:hover {
+    background-color: #218838;
+}
+
+#download-pdf-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+#download-pdf-btn:hover {
+    background-color: #0056b3;
+}
+
+/* --- A4 容器與卡片樣式 (保持卡片樣式不變) --- */
+
+.a4-page {
+    width: 210mm;
+    height: 297mm;
+    margin: 30px auto;
+    background: white;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    overflow: hidden;
+    padding: 5mm;
+    box-sizing: border-box;
+}
+
+.info-card {
+    border: 1px solid #999;
+    margin: 1px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+    padding: 5px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: #fff9e6;
+}
+
+/* 保持字體調整後的樣式 */
+.card-product-name,
+.card-discount-info {
+    font-size: 2.2em;
+    font-weight: 800;
+    line-height: 1.1;
+    padding: 5px;
+    margin: 5px 0;
+}
+
+.card-product-name {
+    color: #333;
+}
+
+.card-discount-info {
+    color: #e63946;
+    font-style: normal;
+    margin: 10px 0;
+}
+
+.card-price {
+    font-size: 2.8em;
+    font-weight: 900;
+    color: #cc0000;
+    border: 5px dashed #ff6666;
+    padding: 8px 15px;
+    border-radius: 12px;
+    background-color: #ffeeee;
+}
+
+/* --- 響應式設計：針對手機/平板 (最大寬度 768px) --- */
+
+@media (max-width: 768px) {
+
+    /* 1. 調整主體佈局，避免 A4 尺寸限制 */
+    body {
+        padding: 10px;
+    }
+
+    /* 2. 讓輸入面板填滿寬度 */
+    .input-panel {
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 15px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 3. 讓 A4 容器在手機上消失或變小 */
+    .a4-page {
+        /* 在小螢幕上，我們讓預覽容器變成流動的，或直接隱藏 */
+        width: 100%;
+        height: auto;
+        box-shadow: none;
+        margin: 10px auto;
+        padding: 0;
+
+        /* 由於手機螢幕無法呈現 2x4 網格，改為單列或不顯示 */
+        display: none;
+        /* 建議直接隱藏 A4 預覽，因為它在手機上難以顯示 */
+    }
+
+    /* 4. 優化輸入欄位大小 */
+    #product-inputs-container {
+        max-height: 50vh;
+        /* 減少捲動區高度 */
+        padding-right: 5px;
+    }
+
+    #product-inputs-container fieldset {
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    /* 5. 讓按鈕垂直堆疊，不佔用太多水平空間 */
+    #card-input-form button {
+        display: block;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
